@@ -1241,10 +1241,18 @@ export function LocationRedesignHub({ vm }: { vm: LocationHubViewModel }) {
   /* Task flows (full-screen, no local tabs)                           */
   /* ----------------------------------------------------------------- */
   if (flow !== "none") {
+    const focusedCircleFlow =
+      flow === "create-circle" || flow === "circle-detail";
+
     return (
       <div
         ref={flowContainerRef}
-        className="space-y-6 pb-[calc(72px+env(safe-area-inset-bottom))] sm:pb-[calc(80px+env(safe-area-inset-bottom))]"
+        className={cn(
+          "space-y-6",
+          focusedCircleFlow
+            ? "pb-0"
+            : "pb-[calc(72px+env(safe-area-inset-bottom))] sm:pb-[calc(80px+env(safe-area-inset-bottom))]",
+        )}
         data-ambient-chrome-ignore
         data-testid="one-location-action-flow"
       >
